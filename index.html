@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate PSPO Study Guide - 2020 Scrum Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            transform: translateY(-2px);
+        }
+        
+        .section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .scrum-overview {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .framework-diagram {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sprint-container {
+            border: 3px solid #007bff;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            position: relative;
+        }
+        
+        .sprint-events {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .event-box {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .event-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .timebox {
+            background: #ffc107;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .role-card {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .role-card:nth-child(2) {
+            background: linear-gradient(135deg, #4ecdc4, #45b7b8);
+        }
+        
+        .role-card:nth-child(3) {
+            background: linear-gradient(135deg, #45b7d1, #3498db);
+        }
+        
+        .role-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .role-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .artifacts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .artifact-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-top: 4px solid #6c5ce7;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .commitment-badge {
+            background: #6c5ce7;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .values-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .value-item {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .value-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .po-focus {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .responsibility-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .responsibility-list li {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-options {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+        
+        .quiz-options li {
+            background: #f8f9fa;
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .quiz-options li:hover {
+            background: #e9ecef;
+            border-color: #007bff;
+        }
+        
+        .quiz-options li.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .quiz-options li.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .explanation {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .pillars-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: end;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .pillar {
+            text-align: center;
+            flex: 1;
+            margin: 0 10px;
+        }
+        
+        .pillar-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 1.5rem;
+        }
+        
+        .interactive-element {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .interactive-element:hover {
+            transform: scale(1.05);
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Ultimate PSPO Study Guide</h1>
+            <p>Master the 2020 Scrum Guide for Product Owner Success</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('overview')">🏠 Overview</button>
+            <button class="nav-btn" onclick="showSection('theory')">🧠 Scrum Theory</button>
+            <button class="nav-btn" onclick="showSection('values')">💎 Values</button>
+            <button class="nav-btn" onclick="showSection('team')">👥 Scrum Team</button>
+            <button class="nav-btn" onclick="showSection('events')">📅 Events</button>
+            <button class="nav-btn" onclick="showSection('artifacts')">📋 Artifacts</button>
+            <button class="nav-btn" onclick="showSection('po-focus')">🎯 PO Focus</button>
+            <button class="nav-btn" onclick="showSection('quiz')">🧪 Practice Quiz</button>
+        </div>
+
+        <!-- Overview Section -->
+        <div id="overview" class="section active">
+            <div class="scrum-overview">
+                <h2>🚀 Scrum Framework Overview</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">
+                    Scrum is a <strong>lightweight framework</strong> that helps people, teams and organizations generate value through adaptive solutions for complex problems.
+                </p>
+                
+                <div class="framework-diagram">
+                    <h3>The Scrum Framework in Action</h3>
+                    <div class="sprint-container">
+                        <h4>🏃‍♂️ Sprint (≤ 1 Month)</h4>
+                        <p><strong>Sprint Goal:</strong> Single objective for the Sprint</p>
+                        
+                        <div class="sprint-events">
+                            <div class="event-box interactive-element" onclick="highlightEvent(this)">
+                                <h5>📋 Sprint Planning</h5>
+                                <p>What can be Done? How will it get done?</p>
+                                <div class="timebox">≤ 8 hours</div>
+                            </div>
+                            
+                            <div class="event-box interactive-element" onclick="highlightEvent(this)">
+                                <h5>🗣️ Daily Scrum</h5>
+                                <p>Inspect progress, adapt Sprint Backlog</p>
+                                <div class="timebox">15 minutes</div>
+                            </div>
+                            
+                            <div class="event-box interactive-element" onclick="highlightEvent(this)">
+                                <h5>👀 Sprint Review</h5>
+                                <p>Inspect outcome, determine adaptations</p>
+                                <div class="timebox">≤ 4 hours</div>
+                            </div>
+                            
+                            <div class="event-box interactive-element" onclick="highlightEvent(this)">
+                                <h5>🔄 Sprint Retrospective</h5>
+                                <p>Plan ways to increase quality & effectiveness</p>
+                                <div class="timebox">≤ 3 hours</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <h4>🎯 Core Scrum Process (The 4-Step Loop)</h4>
+                    <ol style="text-align: left; max-width: 600px; margin: 0 auto;">
+                        <li><strong>Product Owner</strong> orders work into Product Backlog</li>
+                        <li><strong>Scrum Team</strong> turns selection into Increment during Sprint</li>
+                        <li><strong>Team & stakeholders</strong> inspect results and adapt</li>
+                        <li><strong>Repeat</strong> - continuous improvement cycle</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Theory Section -->
+        <div id="theory" class="section">
+            <h2>🧠 Scrum Theory & Pillars</h2>
+            
+            <div class="highlight">
+                <h3>Foundation: Empiricism + Lean Thinking</h3>
+                <p><strong>Empiricism:</strong> Knowledge comes from experience and making decisions based on what is observed</p>
+                <p><strong>Lean Thinking:</strong> Reduces waste and focuses on the essentials</p>
+            </div>
+
+            <div class="pillars-diagram">
+                <div class="pillar interactive-element" onclick="showPillarDetail('transparency')">
+                    <div class="pillar-icon">👁️</div>
+                    <h3>Transparency</h3>
+                    <p>Process and work visible to performers and receivers</p>
+                </div>
+                <div class="pillar interactive-element" onclick="showPillarDetail('inspection')">
+                    <div class="pillar-icon">🔍</div>
+                    <h3>Inspection</h3>
+                    <p>Frequent and diligent inspection of artifacts and progress</p>
+                </div>
+                <div class="pillar interactive-element" onclick="showPillarDetail('adaptation')">
+                    <div class="pillar-icon">⚡</div>
+                    <h3>Adaptation</h3>
+                    <p>Adjust process or materials when outside acceptable limits</p>
+                </div>
+            </div>
+
+            <div id="pillar-details" class="highlight" style="display: none;">
+                <div id="transparency-detail" style="display: none;">
+                    <h4>👁️ Transparency Deep Dive</h4>
+                    <ul>
+                        <li>Emergent process and work must be <strong>visible</strong></li>
+                        <li>Important decisions based on <strong>perceived state</strong> of three artifacts</li>
+                        <li>Low transparency → decisions that <strong>diminish value</strong> and <strong>increase risk</strong></li>
+                        <li>Transparency <strong>enables inspection</strong></li>
+                    </ul>
+                </div>
+                <div id="inspection-detail" style="display: none;">
+                    <h4>🔍 Inspection Deep Dive</h4>
+                    <ul>
+                        <li>Artifacts and progress toward goals inspected <strong>frequently and diligently</strong></li>
+                        <li>Detect potentially <strong>undesirable variances</strong> or problems</li>
+                        <li>Scrum provides <strong>cadence</strong> through five events</li>
+                        <li>Inspection <strong>enables adaptation</strong></li>
+                        <li>Inspection without adaptation is <strong>pointless</strong></li>
+                    </ul>
+                </div>
+                <div id="adaptation-detail" style="display: none;">
+                    <h4>⚡ Adaptation Deep Dive</h4>
+                    <ul>
+                        <li>Adjust when process deviates <strong>outside acceptable limits</strong></li>
+                        <li>Adjust when resulting product is <strong>unacceptable</strong></li>
+                        <li>Adjustment made <strong>as soon as possible</strong></li>
+                        <li>Becomes difficult when people not <strong>empowered</strong> or <strong>self-managing</strong></li>
+                        <li>Scrum Teams adapt <strong>the moment</strong> they learn something new</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Values Section -->
+        <div id="values" class="section">
+            <h2>💎 Scrum Values</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.2rem;">
+                Successful use of Scrum depends on people becoming more proficient in living five values
+            </p>
+
+            <div class="values-container">
+                <div class="value-item interactive-element" onclick="showValueDetail('commitment')">
+                    <div class="value-circle">💪</div>
+                    <h3>Commitment</h3>
+                    <p>To achieving goals and supporting each other</p>
+                </div>
+                <div class="value-item interactive-element" onclick="showValueDetail('focus')">
+                    <div class="value-circle">🎯</div>
+                    <h3>Focus</h3>
+                    <p>Primary focus on Sprint work</p>
+                </div>
+                <div class="value-item interactive-element" onclick="showValueDetail('openness')">
+                    <div class="value-circle">🔓</div>
+                    <h3>Openness</h3>
+                    <p>About work and challenges</p>
+                </div>
+                <div class="value-item interactive-element" onclick="showValueDetail('respect')">
+                    <div class="value-circle">🤝</div>
+                    <h3>Respect</h3>
+                    <p>Each other as capable, independent people</p>
+                </div>
+                <div class="value-item interactive-element" onclick="showValueDetail('courage')">
+                    <div class="value-circle">🦁</div>
+                    <h3>Courage</h3>
+                    <p>To do the right thing, work on tough problems</p>
+                </div>
+            </div>
+
+            <div id="value-details" class="highlight" style="display: none; margin-top: 30px;">
+                <!-- Value details will be populated by JavaScript -->
+            </div>
+
+            <div class="highlight">
+                <h3>🌟 Values in Action</h3>
+                <p>These values give direction to the Scrum Team regarding their work, actions, and behavior. When embodied by the Scrum Team and stakeholders, the empirical Scrum pillars come to life building <strong>trust</strong>.</p>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div id="team" class="section">
+            <h2>👥 Scrum Team</h2>
+            
+            <div class="highlight">
+                <h3>🏛️ Team Structure</h3>
+                <ul>
+                    <li><strong>Small team</strong> - typically ≤10 people</li>
+                    <li><strong>Cross-functional</strong> - all skills to create value each Sprint</li>
+                    <li><strong>Self-managing</strong> - internally decide who, what, when, how</li>
+                    <li><strong>No sub-teams or hierarchies</strong></li>
+                    <li><strong>Focused on one objective</strong> - the Product Goal</li>
+                </ul>
+            </div>
+
+            <div class="roles-grid">
+                <div class="role-card interactive-element" onclick="toggleRoleDetail('po')">
+                    <h3>🎯 Product Owner</h3>
+                    <p><strong>Accountable for maximizing product value</strong></p>
+                    <div id="po-details" style="display: none; margin-top: 15px;">
+                        <h4>Key Responsibilities:</h4>
+                        <ul>
+                            <li>Developing and communicating <strong>Product Goal</strong></li>
+                            <li>Creating and communicating <strong>Product Backlog items</strong></li>
+                            <li><strong>Ordering</strong> Product Backlog items</li>
+                            <li>Ensuring Product Backlog is <strong>transparent, visible, understood</strong></li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Key Point:</strong> PO is ONE person, not a committee!</p>
+                    </div>
+                </div>
+
+                <div class="role-card interactive-element" onclick="toggleRoleDetail('sm')">
+                    <h3>🛡️ Scrum Master</h3>
+                    <p><strong>Accountable for establishing Scrum & team effectiveness</strong></p>
+                    <div id="sm-details" style="display: none; margin-top: 15px;">
+                        <h4>Serves the Team by:</h4>
+                        <ul>
+                            <li>Coaching in <strong>self-management</strong> & cross-functionality</li>
+                            <li>Helping focus on <strong>high-value Increments</strong></li>
+                            <li><strong>Removing impediments</strong></li>
+                            <li>Ensuring <strong>Scrum events</strong> happen effectively</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Key Point:</strong> True leaders who serve!</p>
+                    </div>
+                </div>
+
+                <div class="role-card interactive-element" onclick="toggleRoleDetail('dev')">
+                    <h3>⚙️ Developers</h3>
+                    <p><strong>Committed to creating usable Increment each Sprint</strong></p>
+                    <div id="dev-details" style="display: none; margin-top: 15px;">
+                        <h4>Always Accountable for:</h4>
+                        <ul>
+                            <li>Creating <strong>Sprint Backlog</strong> plan</li>
+                            <li>Instilling quality via <strong>Definition of Done</strong></li>
+                            <li><strong>Adapting plan daily</strong> toward Sprint Goal</li>
+                            <li>Holding each other <strong>accountable as professionals</strong></li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Note:</strong> "Developers" = anyone creating the increment!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Section -->
+        <div id="events" class="section">
+            <h2>📅 Scrum Events</h2>
+            
+            <div class="highlight">
+                <h3>🎯 Purpose of Events</h3>
+                <p>Each event is a <strong>formal opportunity to inspect and adapt</strong> Scrum artifacts. Events create <strong>regularity</strong> and minimize need for undefined meetings.</p>
+            </div>
+
+            <div class="sprint-container">
+                <h3>🏃‍♂️ The Sprint (Container Event)</h3>
+                <p><strong>Heartbeat of Scrum</strong> - where ideas are turned into value</p>
+                <ul style="margin: 15px 0;">
+                    <li><strong>Fixed length:</strong> ≤ 1 month</li>
+                    <li><strong>New Sprint starts</strong> immediately after previous concludes</li>
+                    <li><strong>Contains all other events</strong></li>
+                    <li><strong>Only Product Owner</strong> can cancel Sprint</li>
+                </ul>
+
+                <div class="sprint-events">
+                    <div class="event-box">
+                        <h4>📋 Sprint Planning</h4>
+                        <p><strong>Purpose:</strong> Lay out work for Sprint</p>
+                        <div class="timebox">≤ 8 hours (1 month Sprint)</div>
+                        <h5>Three Topics:</h5>
+                        <ol>
+                            <li><strong>Why</strong> is Sprint valuable? → Sprint Goal</li>
+                            <li><strong>What</strong> can be Done? → Select from Product Backlog</li>
+                            <li><strong>How</strong> will work get done? → Plan delivery</li>
+                        </ol>
+                    </div>
+
+                    <div class="event-box">
+                        <h4>🗣️ Daily Scrum</h4>
+                        <p><strong>Purpose:</strong> Inspect progress toward Sprint Goal</p>
+                        <div class="timebox">15 minutes</div>
+                        <ul>
+                            <li><strong>For Developers</strong> of Scrum Team</li>
+                            <li><strong>Same time & place</strong> every working day</li>
+                            <li>Focus on <strong>progress toward Sprint Goal</strong></li>
+                            <li>Produces <strong>actionable plan</strong> for next day</li>
+                        </ul>
+                    </div>
+
+                    <div class="event-box">
+                        <h4>👀 Sprint Review</h4>
+                        <p><strong>Purpose:</strong> Inspect Sprint outcome, determine adaptations</p>
+                        <div class="timebox">≤ 4 hours (1 month Sprint)</div>
+                        <ul>
+                            <li>Present <strong>results to stakeholders</strong></li>
+                            <li>Discuss <strong>progress toward Product Goal</strong></li>
+                            <li>Collaborate on <strong>what to do next</strong></li>
+                            <li><strong>Working session</strong>, not just presentation</li>
+                        </ul>
+                    </div>
+
+                    <div class="event-box">
+                        <h4>🔄 Sprint Retrospective</h4>
+                        <p><strong>Purpose:</strong> Plan ways to increase quality & effectiveness</p>
+                        <div class="timebox">≤ 3 hours (1 month Sprint)</div>
+                        <ul>
+                            <li>Inspect <strong>how last Sprint went</strong></li>
+                            <li>Identify <strong>most helpful changes</strong></li>
+                            <li>Address <strong>most impactful improvements</strong></li>
+                            <li><strong>Concludes the Sprint</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Artifacts Section -->
+        <div id="artifacts" class="section">
+            <h2>📋 Scrum Artifacts</h2>
+            
+            <div class="highlight">
+                <h3>🎯 Purpose of Artifacts</h3>
+                <p>Artifacts represent <strong>work or value</strong> and are designed to <strong>maximize transparency</strong> of key information. Each artifact has a <strong>commitment</strong> to enhance transparency and focus.</p>
+            </div>
+
+            <div class="artifacts-container">
+                <div class="artifact-card interactive-element" onclick="toggleArtifactDetail('pb')">
+                    <h3>📋 Product Backlog</h3>
+                    <p><strong>Emergent, ordered list</strong> of what's needed to improve the product</p>
+                    <div class="commitment-badge">Commitment: Product Goal</div>
+                    
+                    <div id="pb-details" style="display: none; margin-top: 20px;">
+                        <h4>Key Characteristics:</h4>
+                        <ul>
+                            <li><strong>Single source of work</strong> for Scrum Team</li>
+                            <li><strong>Product Backlog refinement</strong> - ongoing activity</li>
+                            <li><strong>Developers</strong> responsible for sizing</li>
+                            <li>Items ready for Sprint Planning have <strong>transparency</strong></li>
+                        </ul>
+                        <h4>Product Goal:</h4>
+                        <p>Describes <strong>future state</strong> of product, serves as <strong>target</strong> for Scrum Team planning</p>
+                    </div>
+                </div>
+
+                <div class="artifact-card interactive-element" onclick="toggleArtifactDetail('sb')">
+                    <h3>📝 Sprint Backlog</h3>
+                    <p>Sprint Goal + selected Product Backlog items + plan for delivery</p>
+                    <div class="commitment-badge">Commitment: Sprint Goal</div>
+                    
+                    <div id="sb-details" style="display: none; margin-top: 20px;">
+                        <h4>Components:</h4>
+                        <ul>
+                            <li><strong>Sprint Goal</strong> (why)</li>
+                            <li><strong>Product Backlog items</strong> selected (what)</li>
+                            <li><strong>Actionable plan</strong> for delivery (how)</li>
+                        </ul>
+                        <h4>Sprint Goal:</h4>
+                        <p><strong>Single objective</strong> for Sprint. Provides <strong>flexibility</strong> in exact work needed. Creates <strong>coherence and focus</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="artifact-card interactive-element" onclick="toggleArtifactDetail('inc')">
+                    <h3>✅ Increment</h3>
+                    <p><strong>Concrete stepping stone</strong> toward Product Goal</p>
+                    <div class="commitment-badge">Commitment: Definition of Done</div>
+                    
+                    <div id="inc-details" style="display: none; margin-top: 20px;">
+                        <h4>Key Properties:</h4>
+                        <ul>
+                            <li><strong>Additive</strong> to all prior Increments</li>
+                            <li><strong>Thoroughly verified</strong></li>
+                            <li><strong>Must be usable</strong> to provide value</li>
+                            <li><strong>Multiple Increments</strong> can be created within Sprint</li>
+                        </ul>
+                        <h4>Definition of Done:</h4>
+                        <p><strong>Formal description</strong> of Increment state when it meets quality measures. Creates <strong>transparency</strong> through shared understanding.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Owner Focus Section -->
+        <div id="po-focus" class="section">
+            <h2>🎯 Product Owner Deep Dive</h2>
+            
+            <div class="po-focus">
+                <h3>🏆 Core Accountability</h3>
+                <p style="font-size: 1.3rem; text-align: center; margin-bottom: 20px;">
+                    <strong>Maximizing the value of the product resulting from the work of the Scrum Team</strong>
+                </p>
+            </div>
+
+            <div class="highlight">
+                <h3>🎯 Product Goal Mastery</h3>
+                <p>The <strong>Product Goal</strong> is the long-term objective for the Scrum Team. It describes a <strong>future state</strong> of the product and serves as a target for planning.</p>
+                <ul>
+                    <li>Team must <strong>fulfill or abandon</strong> one objective before taking next</li>
+                    <li>Lives <strong>in the Product Backlog</strong></li>
+                    <li>Rest of Product Backlog emerges to define <strong>"what"</strong> will fulfill it</li>
+                </ul>
+            </div>
+
+            <h3>📋 Product Backlog Management Excellence</h3>
+            <ul class="responsibility-list">
+                <li>
+                    <h4>🎯 Developing and Communicating Product Goal</h4>
+                    <p>Create clear, inspiring vision of product's future state that guides all decisions</p>
+                </li>
+                <li>
+                    <h4>✍️ Creating and Communicating Product Backlog Items</h4>
+                    <p>Write clear, valuable backlog items that Developers can understand and estimate</p>
+                </li>
+                <li>
+                    <h4>📊 Ordering Product Backlog Items</h4>
+                    <p>Prioritize based on value, risk, dependencies, and strategic importance</p>
+                </li>
+                <li>
+                    <h4>👁️ Ensuring Transparency and Understanding</h4>
+                    <p>Make Product Backlog visible, clear, and understood by all stakeholders</p>
+                </li>
+            </ul>
+
+            <div class="highlight">
+                <h3>🤝 Stakeholder Collaboration</h3>
+                <p>Product Owner represents needs of <strong>many stakeholders</strong> in Product Backlog. Those wanting changes must <strong>convince the Product Owner</strong>.</p>
+                <ul>
+                    <li><strong>One person</strong>, not a committee</li>
+                    <li>Organization must <strong>respect PO decisions</strong></li>
+                    <li>Decisions visible in <strong>Product Backlog content and ordering</strong></li>
+                    <li>Results visible in <strong>Sprint Review Increments</strong></li>
+                </ul>
+            </div>
+
+            <div class="framework-diagram">
+                <h3>🔄 PO in Sprint Events</h3>
+                <div class="sprint-events">
+                    <div class="event-box">
+                        <h4>Sprint Planning</h4>
+                        <ul>
+                            <li>Ensure attendees <strong>prepared</strong> to discuss important items</li>
+                            <li>Explain how product could <strong>increase value</strong></li>
+                            <li>Collaborate to define <strong>Sprint Goal</strong></li>
+                            <li>Help Developers <strong>select items</strong> from Product Backlog</li>
+                        </ul>
+                    </div>
+                    <div class="event-box">
+                        <h4>Daily Scrum</h4>
+                        <ul>
+                            <li>Participate as <strong>Developer</strong> if working on Sprint Backlog items</li>
+                            <li>Otherwise, <strong>not required</strong> to attend</li>
+                        </ul>
+                    </div>
+                    <div class="event-box">
+                        <h4>Sprint Review</h4>
+                        <ul>
+                            <li><strong>Present results</strong> to stakeholders</li>
+                            <li>Discuss <strong>progress toward Product Goal</strong></li>
+                            <li><strong>Collaborate</strong> on what to do next</li>
+                            <li>May <strong>adjust Product Backlog</strong> based on feedback</li>
+                        </ul>
+                    </div>
+                    <div class="event-box">
+                        <h4>Sprint Retrospective</h4>
+                        <ul>
+                            <li>Participate as <strong>Scrum Team member</strong></li>
+                            <li>Focus on <strong>improving effectiveness</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz" class="section">
+            <h2>🧪 PSPO Practice Quiz</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Test your knowledge with these official Scrum Guide based questions</p>
+
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <h3>Question 1: Product Owner Accountability</h3>
+                    <p>What is the Product Owner accountable for?</p>
+                    <ul class="quiz-options" data-question="1">
+                        <li data-answer="a">Managing the Development Team</li>
+                        <li data-answer="b" data-correct="true">Maximizing the value of the product resulting from the work of the Scrum Team</li>
+                        <li data-answer="c">Writing all Product Backlog items personally</li>
+                        <li data-answer="d">Attending all Daily Scrums</li>
+                    </ul>
+                    <div class="explanation">
+                        <strong>Correct!</strong> The Product Owner is accountable for maximizing the value of the product resulting from the work of the Scrum Team. They may delegate work but remain accountable.
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3>Question 2: Product Goal</h3>
+                    <p>Where does the Product Goal live?</p>
+                    <ul class="quiz-options" data-question="2">
+                        <li data-answer="a" data-correct="true">In the Product Backlog</li>
+                        <li data-answer="b">In the Sprint Backlog</li>
+                        <li data-answer="c">In a separate document</li>
+                        <li data-answer="d">In the Definition of Done</li>
+                    </ul>
+                    <div class="explanation">
+                        <strong>Correct!</strong> The Product Goal is in the Product Backlog. The rest of the Product Backlog emerges to define "what" will fulfill the Product Goal.
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3>Question 3: Sprint Length</h3>
+                    <p>What is the maximum length of a Sprint?</p>
+                    <ul class="quiz-options" data-question="3">
+                        <li data-answer="a">2 weeks</li>
+                        <li data-answer="b" data-correct="true">1 month</li>
+                        <li data-answer="c">6 weeks</li>
+                        <li data-answer="d">3 months</li>
+                    </ul>
+                    <div class="explanation">
+                        <strong>Correct!</strong> Sprints are fixed length events of one month or less to create consistency. Shorter Sprints can generate more learning cycles.
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3>Question 4: Scrum Values</h3>
+                    <p>Which of the following is NOT one of the five Scrum Values?</p>
+                    <ul class="quiz-options" data-question="4">
+                        <li data-answer="a">Commitment</li>
+                        <li data-answer="b">Focus</li>
+                        <li data-answer="c" data-correct="true">Innovation</li>
+                        <li data-answer="d">Courage</li>
+                    </ul>
+                    <div class="explanation">
+                        <strong>Correct!</strong> The five Scrum Values are: Commitment, Focus, Openness, Respect, and Courage. Innovation is not one of them.
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3>Question 5: Definition of Done</h3>
+                    <p>What happens when a Product Backlog item meets the Definition of Done?</p>
+                    <ul class="quiz-options" data-question="5">
+                        <li data-answer="a">It goes to Sprint Review</li>
+                        <li data-answer="b" data-correct="true">An Increment is born</li>
+                        <li data-answer="c">It must be released immediately</li>
+                        <li data-answer="d">It returns to Product Backlog</li>
+                    </ul>
+                    <div class="explanation">
+                        <strong>Correct!</strong> The moment a Product Backlog item meets the Definition of Done, an Increment is born. The Increment may be delivered before Sprint end.
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3>Question 6: Daily Scrum</h3>
+                    <p>Who is the Daily Scrum for?</p>
+                    <ul class="quiz-options" data-question="6">
+                        <li data-answer="a">The entire Scrum Team</li>
+                        <li data-answer="b" data-correct="true">The Developers of the Scrum Team</li>
+                        <li data-answer="c">The Product Owner only</li>
+                        <li data-answer="d">All stakeholders</li>
+                    </ul>
+                    <div class="explanation">
+                        <strong>Correct!</strong> The Daily Scrum is a 15-minute event for the Developers of the Scrum Team. PO and SM participate as Developers if actively working on Sprint Backlog items.
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3>Question 7: Sprint Cancellation</h3>
+                    <p>Who has the authority to cancel a Sprint?</p>
+                    <ul class="quiz-options" data-question="7">
+                        <li data-answer="a">Scrum Master</li>
+                        <li data-answer="b" data-correct="true">Product Owner</li>
+                        <li data-answer="c">Developers</li>
+                        <li data-answer="d">Stakeholders</li>
+                    </ul>
+                    <div class="explanation">
+                        <strong>Correct!</strong> Only the Product Owner has the authority to cancel the Sprint, typically when the Sprint Goal becomes obsolete.
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3>Question 8: Scrum Team Size</h3>
+                    <p>What is the recommended size for a Scrum Team?</p>
+                    <ul class="quiz-options" data-question="8">
+                        <li data-answer="a">5-7 people</li>
+                        <li data-answer="b" data-correct="true">10 or fewer people</li>
+                        <li data-answer="c">3-5 people</li>
+                        <li data-answer="d">15 people maximum</li>
+                    </ul>
+                    <div class="explanation">
+                        <strong>Correct!</strong> Scrum Teams are typically 10 or fewer people. Smaller teams communicate better and are more productive.
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="resetQuiz()" style="background: #007bff; color: white; border: none; padding: 15px 30px; border-radius: 25px; font-size: 1.1rem; cursor: pointer;">
+                    🔄 Reset Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Update progress
+            updateProgress(sectionId);
+        }
+
+        // Progress tracking
+        function updateProgress(sectionId) {
+            const sections = ['overview', 'theory', 'values', 'team', 'events', 'artifacts', 'po-focus', 'quiz'];
+            const currentIndex = sections.indexOf(sectionId);
+            const progress = ((currentIndex + 1) / sections.length) * 100;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Interactive elements
+        function highlightEvent(element) {
+            // Remove highlight from all events
+            document.querySelectorAll('.event-box').forEach(box => {
+                box.style.transform = '';
+                box.style.boxShadow = '';
+            });
+            
+            // Highlight selected event
+            element.style.transform = 'scale(1.05)';
+            element.style.boxShadow = '0 10px 25px rgba(0,123,255,0.3)';
+        }
+
+        // Pillar details
+        function showPillarDetail(pillar) {
+            const detailsContainer = document.getElementById('pillar-details');
+            const allDetails = detailsContainer.querySelectorAll('div');
+            
+            // Hide all details
+            allDetails.forEach(detail => detail.style.display = 'none');
+            
+            // Show selected detail
+            document.getElementById(pillar + '-detail').style.display = 'block';
+            detailsContainer.style.display = 'block';
+        }
+
+        // Value details
+        function showValueDetail(value) {
+            const detailsContainer = document.getElementById('value-details');
+            const valueDescriptions = {
+                commitment: "The Scrum Team commits to achieving its goals and to supporting each other. This means dedication to the Sprint Goal and team success.",
+                focus: "Their primary focus is on the work of the Sprint to make the best possible progress toward these goals. Avoid distractions and stay concentrated.",
+                openness: "The Scrum Team and its stakeholders are open about the work and the challenges. Transparency in communication and sharing difficulties.",
+                respect: "Scrum Team members respect each other to be capable, independent people, and are respected as such by the people with whom they work.",
+                courage: "The Scrum Team members have the courage to do the right thing, to work on tough problems. Standing up for quality and values."
+            };
+            
+            detailsContainer.innerHTML = `
+                <h4>💎 ${value.charAt(0).toUpperCase() + value.slice(1)} Deep Dive</h4>
+                <p>${valueDescriptions[value]}</p>
+            `;
+            detailsContainer.style.display = 'block';
+        }
+
+        // Role details toggle
+        function toggleRoleDetail(role) {
+            const details = document.getElementById(role + '-details');
+            details.style.display = details.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Artifact details toggle
+        function toggleArtifactDetail(artifact) {
+            const details = document.getElementById(artifact + '-details');
+            details.style.display = details.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Quiz functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizOptions = document.querySelectorAll('.quiz-options li');
+            
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionNum = this.parentElement.dataset.question;
+                    const allOptions = this.parentElement.querySelectorAll('li');
+                    const explanation = this.parentElement.nextElementSibling;
+                    
+                    // Remove previous answers
+                    allOptions.forEach(opt => {
+                        opt.classList.remove('correct', 'incorrect');
+                    });
+                    
+                    // Mark correct/incorrect
+                    if (this.dataset.correct === 'true') {
+                        this.classList.add('correct');
+                    } else {
+                        this.classList.add('incorrect');
+                        // Also highlight the correct answer
+                        allOptions.forEach(opt => {
+                            if (opt.dataset.correct === 'true') {
+                                opt.classList.add('correct');
+                            }
+                        });
+                    }
+                    
+                    // Show explanation
+                    explanation.classList.add('show');
+                });
+            });
+        });
+
+        function resetQuiz() {
+            document.querySelectorAll('.quiz-options li').forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            document.querySelectorAll('.explanation').forEach(exp => {
+                exp.classList.remove('show');
+            });
+        }
+
+        // Initialize with overview section
+        updateProgress('overview');
+    </script>
+</body>
+</html>
